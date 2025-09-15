@@ -1,0 +1,42 @@
+{
+  "webhooks": [
+    {
+      "name": "product.updated",
+      "url": "http://express:3000/webhooks/product-updated",
+      "events": ["entry.create", "entry.update", "entry.delete"],
+      "contentTypes": ["api::product.product"],
+      "secret": "STRAPI_WEBHOOK_SECRET",
+      "description": "Sends webhook when products are created, updated, or deleted"
+    },
+    {
+      "name": "inventory.updated",
+      "url": "http://express:3000/webhooks/inventory-updated",
+      "events": ["entry.create", "entry.update"],
+      "contentTypes": ["api::store-inventory.store-inventory"],
+      "secret": "STRAPI_WEBHOOK_SECRET",
+      "description": "Sends webhook when store inventory is updated"
+    },
+    {
+      "name": "promotion.updated",
+      "url": "http://express:3000/webhooks/promotion-updated",
+      "events": ["entry.create", "entry.update", "entry.delete"],
+      "contentTypes": ["api::promotion.promotion"],
+      "secret": "STRAPI_WEBHOOK_SECRET",
+      "description": "Sends webhook when promotions are created, updated, or deleted"
+    }
+  ],
+  "configuration": {
+    "timeout": 10000,
+    "retryAttempts": 5,
+    "retryDelay": [1000, 2000, 4000, 8000, 16000],
+    "headers": {
+      "Content-Type": "application/json",
+      "User-Agent": "Strapi-Webhook/1.0"
+    }
+  },
+  "security": {
+    "secretHeader": "X-Webhook-Secret",
+    "signatureHeader": "X-Webhook-Signature",
+    "algorithm": "sha256"
+  }
+}

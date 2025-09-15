@@ -1,0 +1,61 @@
+{
+  "kind": "collectionType",
+  "collectionName": "store_inventories",
+  "info": {
+    "singularName": "store-inventory",
+    "pluralName": "store-inventories",
+    "displayName": "Store Inventory",
+    "description": "Store inventory management for the multi-store e-commerce system"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "storeId": {
+      "type": "string",
+      "required": true,
+      "maxLength": 50
+    },
+    "productId": {
+      "type": "string",
+      "required": true,
+      "maxLength": 50
+    },
+    "quantityAvailable": {
+      "type": "integer",
+      "required": true,
+      "min": 0,
+      "default": 0
+    },
+    "reservedQuantity": {
+      "type": "integer",
+      "required": true,
+      "min": 0,
+      "default": 0
+    },
+    "reorderLevel": {
+      "type": "integer",
+      "required": false,
+      "min": 0
+    },
+    "maxStockLevel": {
+      "type": "integer",
+      "required": false,
+      "min": 0
+    },
+    "lastRestocked": {
+      "type": "datetime",
+      "required": false
+    },
+    "isAvailable": {
+      "type": "boolean",
+      "default": true
+    },
+    "priceOverride": {
+      "type": "decimal",
+      "required": false,
+      "min": 0
+    }
+  }
+}
